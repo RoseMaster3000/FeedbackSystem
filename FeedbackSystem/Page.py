@@ -1,0 +1,91 @@
+import tkinter
+from tkinter import ttk
+import os
+
+# Shared Code for Every Page
+class Page(tkinter.Frame):
+    def __init__(self, parent, controller):
+        super().__init__(parent)
+        self.controller = controller
+        self.x1 = 10
+        self.x2 = 125
+        self.y1 = 50
+        self.bg_color = "#AED6F1"
+        self.button_color = "#D5F5E3"
+        self.button_width = 120
+        
+        # background image
+        self.bg_label = tkinter.Label(self, image=controller.bg_image)
+        self.bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+
+        # Initialize UI widgets
+        self.title = ""
+        self.inputs = []
+        self.values = {}
+        self.dropdowns = {}
+        self.buttons = {}
+
+
+    def clear(self):
+        for child in self.winfo_children():
+            if isinstance(child, tkinter.Canvas):
+                child.destroy()
+
+    def goto(self, page):
+        self.controller.goto(page)
+
+
+    def populate(self):
+        # Populate Title
+        self.createTitle(self.title)
+        # Populate Text Inputs
+        for inp in self.inputs:
+            self.createInput(inp)
+        # Populate Dropdowns
+        for dropName, dropOptions in self.dropdowns.items():
+            self.createDropdown(dropName, dropOptions)
+        # Populate Buttons
+        for btnText, btnAction in self.buttons.items():
+            self.createButton(btnText, btnAction)
+
+
+    def createTitle(self, text):
+        tkinter.Label(
+            self,
+            text=text,
+            font=("Georgia", 15)
+        ).pack()
+
+    def createInput(self, inputName):
+        tkinter.Label( self, text=inputName.title()).pack()
+        inputField = tkinter.Entry(self)
+        inputField.pack()
+        # Cache Text Input (so we can get the inputted value later)
+        self.values[inputName] = inputField
+        print(inputName, inputField)
+
+
+    def getInput(self, inputName):
+        return self.values[inputName].get()
+
+
+    def createButton(self, buttonText, buttonAction):
+        btn = tkinter.Button(
+            self,
+            text=buttonText,
+            bg=self.button_color,
+            command=buttonAction
+        )
+        btn.pack()
+
+
+    def createDropdown(self, dropName, dropOptions):
+        # Role Dropdown Menu
+        role_label = tkinter.Label(self, text=dropName, bg=self.bg_color)
+        role_label.pack()
+        # Creating a Combobox for the dropdown
+        role_combobox = ttk.Combobox(self, values=dropOptions)
+        role_combobox.pack()
+        role_combobox.set(f"Select {dropName}")
+        # Cache Combobox (so we can get the inputted value later)
+        self.values[dropName] = role_combobox
