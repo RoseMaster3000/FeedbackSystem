@@ -1,22 +1,21 @@
 import tkinter
 from tkinter import messagebox
-
 from FeedbackSystem.Page import Page
-from FeedbackSystem.Model.User import UserModel
+from FeedbackSystem.Model.User import User
 
 
 class Register(Page):
     def __init__(self, parent, controller):
         super().__init__(parent, controller)
 
-        self.title = "Login"
+        self.title = "Register"
         self.inputs = [
             "employee id",
             "first name",
             "last name",
             "email address",
-            "phone number"
-            "password"
+            "phone number",
+            "password",
             "confirm password"
         ]
         self.dropdowns = {
@@ -24,16 +23,19 @@ class Register(Page):
         }
         self.buttons = {
             "register": lambda:self.process_registration(),
-            "go back": lambda:self.goto("Login")
+            "go back": lambda:self.goto("Login"),
+            "help": lambda:self.get_help()
         }
 
         self.populate()
 
 
+    def get_help(self):
+        messagebox.showinfo("Help", "You're an idiot!!\n Talk to IT")
+
+
     def process_registration(self):
         pass
-
-
         # x1 = 10
         # x2 = 125
         # y1 = 50
@@ -162,70 +164,4 @@ class Register(Page):
 # # Help button click event
 
 
-# def click_help():
-#     messagebox.showinfo("Help", "You're an idiot!!\n Talk to IT")
 
-# def display_registration():
-#     clear()
-
-#     # UI elements
-#     title = tkinter.Label(root, text="Account Registration",
-#                           bg=bg_color, font=("Arial", 15))
-#     title.place(x=x2, y=10)
-
-#     id_label = tkinter.Label(root, text="Employee ID", bg=bg_color)
-#     id_label.place(x=x1, y=y1)
-#     id_txt = tkinter.Entry(root)
-#     id_txt.place(x=x2, y=y1)
-
-#     first_label = tkinter.Label(root, text="First Name", bg=bg_color)
-#     first_label.place(x=x1, y=2*y1)
-#     first_txt = tkinter.Entry(root)
-#     first_txt.place(x=x2, y=2*y1)
-
-#     last_label = tkinter.Label(root, text="Last Name", bg=bg_color)
-#     last_label.place(x=x1, y=3*y1)
-#     last_txt = tkinter.Entry(root)
-#     last_txt.place(x=x2, y=3*y1)
-
-#     email_label = tkinter.Label(root, text="Email Address", bg=bg_color)
-#     email_label.place(x=x1, y=4*y1)
-#     email_txt = tkinter.Entry(root)
-#     email_txt.place(x=x2, y=4*y1)
-
-#     phone_label = tkinter.Label(root, text="Phone Number", bg=bg_color)
-#     phone_label.place(x=x1, y=5*y1)
-#     phone_txt = tkinter.Entry(root)
-#     phone_txt.place(x=x2, y=5*y1)
-
-#     password_label = tkinter.Label(root, text="Password", bg=bg_color)
-#     password_label.place(x=x1, y=6*y1)
-#     password_txt = tkinter.Entry(root)
-#     password_txt.place(x=x2, y=6*y1)
-
-#     confirm_label = tkinter.Label(root, text="Confirm Password", bg=bg_color)
-#     confirm_label.place(x=x1, y=7*y1)
-#     confirm_txt = tkinter.Entry(root)
-#     confirm_txt.place(x=x2, y=7*y1)
-
-#     # Role Dropdown Menu
-#     role_label = tkinter.Label(root, text="Role", bg=bg_color)
-#     role_label.place(x=x1, y=8*y1)
-
-#     # Creating a Combobox for the dropdown
-#     role_options = ["Student", "Faculty"]
-#     role_combobox = ttk.Combobox(root, values=role_options)
-#     role_combobox.place(x=x2, y=8*y1)
-#     role_combobox.set("Select Role")  # Default text
-
-
-#     register_btn = tkinter.Button(
-#         root, text="Register", bg=button_color, command=click_register)
-#     register_btn.place(x=x1, y=9*y1, width=button_width)
-
-#     cancel_btn = tkinter.Button(
-#         root, text="Go Back", bg=button_color, command=display_login)
-#     cancel_btn.place(x=x2, y=9*y1, width=button_width)
-
-#     # Start
-#     root.mainloop()

@@ -1,21 +1,15 @@
-import mysql.connector
+from FeedbackSystem.Model.Database import querySQL
 
-class UserModel():
+class User():
     @classmethod
     def fetch(cls, email):
         # Query database / fetch user info
-        mydb = mysql.connector.connect(
-            host='localhost', port=3306,
-            user='root', password='Nuketown_1980',
-            database='facultyfeedbackmanagementsystem'
-        )
-        mycursor = mydb.cursor()
+        cursor = GetCursor()
         mycursor.execute(
             "SELECT * FROM users WHERE email = %s",
             (email)
         )
-        mycursor.execute(command)
-        info = mycursor.fetchall()
+        info = mycursor.fetchone()
         return cls(info)
 
 
@@ -43,4 +37,5 @@ class UserModel():
 
 
     def update(self, key, value):
+        # setattr(self, key, value)
         pass        

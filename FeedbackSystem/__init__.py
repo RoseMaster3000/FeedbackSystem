@@ -5,6 +5,9 @@ from PIL import Image, ImageTk
 from FeedbackSystem.View.Login import Login
 from FeedbackSystem.View.Register import Register
 from FeedbackSystem.View.ResetPassword import ResetPassword
+from FeedbackSystem.View.FeedbackGive import FeedbackGive
+
+
 
 class App(tkinter.Tk):
     def __init__(self):
@@ -24,11 +27,11 @@ class App(tkinter.Tk):
 
         # Initialize Pages
         self.pages = {}
-        for page in (Login, Register, ResetPassword):
+        for page in (Login, Register, ResetPassword, FeedbackGive):
             frame = page(container, self)
             pageName = str(page.__name__)
             self.pages[pageName] = frame
-            frame.grid(row=0, column=0, sticky="nsew")
+            frame.grid(row=1, column=1, sticky="nsew")
   
         # Start On Login Page
         self.goto("Login")

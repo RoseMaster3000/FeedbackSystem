@@ -7,17 +7,16 @@ class Page(tkinter.Frame):
     def __init__(self, parent, controller):
         super().__init__(parent)
         self.controller = controller
+        # UI constants
         self.x1 = 10
         self.x2 = 125
         self.y1 = 50
         self.bg_color = "#AED6F1"
         self.button_color = "#D5F5E3"
         self.button_width = 120
-        
         # background image
         self.bg_label = tkinter.Label(self, image=controller.bg_image)
         self.bg_label.place(x=0, y=0, relwidth=1, relheight=1)
-
         # Initialize UI widgets
         self.title = ""
         self.inputs = []
@@ -30,6 +29,7 @@ class Page(tkinter.Frame):
         for child in self.winfo_children():
             if isinstance(child, tkinter.Canvas):
                 child.destroy()
+
 
     def goto(self, page):
         self.controller.goto(page)
@@ -53,16 +53,20 @@ class Page(tkinter.Frame):
         tkinter.Label(
             self,
             text=text,
-            font=("Georgia", 15)
+            font=("Georgia", 18)
         ).pack()
 
+
     def createInput(self, inputName):
-        tkinter.Label( self, text=inputName.title()).pack()
-        inputField = tkinter.Entry(self)
+        iLabel = tkinter.Label( self, text=inputName.title())
+        iLabel.pack()
+        if "password" in inputName.lower():
+            inputField = tkinter.Entry(self, show="*")
+        else:
+            inputField = tkinter.Entry(self)
         inputField.pack()
         # Cache Text Input (so we can get the inputted value later)
         self.values[inputName] = inputField
-        print(inputName, inputField)
 
 
     def getInput(self, inputName):
@@ -72,7 +76,7 @@ class Page(tkinter.Frame):
     def createButton(self, buttonText, buttonAction):
         btn = tkinter.Button(
             self,
-            text=buttonText,
+            text=buttonText.title(),
             bg=self.button_color,
             command=buttonAction
         )
@@ -81,7 +85,7 @@ class Page(tkinter.Frame):
 
     def createDropdown(self, dropName, dropOptions):
         # Role Dropdown Menu
-        role_label = tkinter.Label(self, text=dropName, bg=self.bg_color)
+        role_label = tkinter.Label(self, text=dropName)
         role_label.pack()
         # Creating a Combobox for the dropdown
         role_combobox = ttk.Combobox(self, values=dropOptions)
