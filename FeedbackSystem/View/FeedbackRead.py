@@ -1,38 +1,33 @@
 import tkinter
-from tkinter import messagebox
-USER_ID = ""
+from FeedbackSystem.Page import Page
+from FeedbackSystem.Model.Feedback import Feedback
+from FeedbackSystem.Model.User import User
 
-# Function to open the Faculty View Feedback Page
-def display_feedback_view():
-    # Create a new window for faculty feedback view
-    faculty_root = tkinter.Toplevel()
-    faculty_root.title("Faculty View Feedback Page")
-    faculty_root.geometry("400x400")
-    faculty_root.configure(bg="#FAD7A0")
-    
-    
-    # Display title
-    title_label = tkinter.Label(faculty_root, text="Faculty View Feedback Page", bg="#FAD7A0", font=("Arial", 15))
-    title_label.place(x=80, y=10)
+class FeedbackRead(Page):
+    def __init__(self, parent, controller):
+        super().__init__(parent, controller)
+        current_id = self.controller.current_user.id
 
-    # Function to exit the faculty window
-    def exit_faculty_view():
-        faculty_root.destroy()
+        self.title = "View Faculty Feedback"
 
-    # Display student feedback if available
-    y1 = 50
-    x1 = 20
-    
-    if student_feedback:
-        for i, feedback in enumerate(student_feedback):
-            answer_label = tkinter.Label(faculty_root, text=f"Student Answer #{i+1}:", bg="#FAD7A0", font=("Arial", 10, "bold"))
-            answer_label.place(x=x1, y=(i+1) * y1)
-            answer_txt = tkinter.Label(faculty_root, text=feedback, bg="#FAD7A0", wraplength=350, justify="left")
-            answer_txt.place(x=x1, y=(i+1) * y1 + 20)
-    else:
-        no_feedback_label = tkinter.Label(faculty_root, text="No feedback available.", bg="#FAD7A0")
-        no_feedback_label.place(x=120, y=100)
-    
-    # Exit Button
-    exit_btn = tkinter.Button(faculty_root, text="Exit", bg="#F5CBA7", command=exit_faculty_view)
-    exit_btn.place(x=160, y=350, width=80)
+        # Load in paragrpahs based on SQL reviews
+        # self.paragraphs DICT<TitleStr:ParagraphStr>
+        for review in Feedback.fetchMany(current_id):
+            paragraph = str(review)
+            self.paragraphs[review.reveiwer.name] = paragraphs
+
+        self.buttons = {
+            "exit": lambda:controller.destroy(),
+            "logout": lambda:self.goto("Login"),
+        }
+        self.populate()
+
+
+    # submit feedback to SQL
+    def process_feedback(self):
+        return
+
+
+
+
+

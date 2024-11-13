@@ -6,7 +6,7 @@ from FeedbackSystem.Model.User import User
 class Login(Page):
     def __init__(self, parent, controller):
         super().__init__(parent, controller)
-
+        controller.current_user = None
         self.title = "Login"
         self.inputs = [
             "email",
@@ -26,22 +26,16 @@ class Login(Page):
 
     # Login Button Action
     def process_login(self):
-        self.goto("FeedbackGive")   # student view
-        # self.goto(FeedbackRead) # faculty view
-
-
-        '''
         # get inputted fields
         email = self.getInput("email")
         password = self.getInput("password")
         
-
         # [GATE 1] Login attempt with blank fileds
-        if not (email and password):
+        if self.anyInputBlank():
             tkinter.messagebox.showerror("Incomplete Fields", "Please enter ID and password.")
             return
 
-        user = User.fetch(email)
+        user = User.fetchOne(email)
 
         # [GATE 2] User ID was not found in database
         if not user:
@@ -56,8 +50,4 @@ class Login(Page):
         
         # SUCESSFUL LOGIN
         tkinter.messagebox.showinfo("Login", f"{user.role} Login Successful")
-        if user.role=="Student":
-            self.goto(FeedbackGive)
-        else:
-            self.goto(FeedbackRead)
-        '''
+        self.goto("Feedback")

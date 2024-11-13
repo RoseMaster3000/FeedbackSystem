@@ -19,10 +19,11 @@ class Page(tkinter.Frame):
         self.bg_label.place(x=0, y=0, relwidth=1, relheight=1)
         # Initialize UI widgets
         self.title = ""
-        self.inputs = []
-        self.values = {}
-        self.dropdowns = {}
-        self.buttons = {}
+        self.inputs = []      # List [str]           inputName
+        self.values = {}      # Dict <str:TKinput>   inputName : tkinter input object
+        self.paragraphs = {}  # Dict <str:str>       paraTitle : paraContent
+        self.dropdowns = {}   # Dict <str:List[str]> dropdownName : dropdown options
+        self.buttons = {}     # Dict <str:lambda>    buttonName : action 
 
 
     def clear(self):
@@ -41,6 +42,9 @@ class Page(tkinter.Frame):
         # Populate Text Inputs
         for inp in self.inputs:
             self.createInput(inp)
+        # Populate Paragraphs
+        for paraTitle, paraContent in self.paragraphs.items():
+            self.createParagraph(paraTitle, paraContent)
         # Populate Dropdowns
         for dropName, dropOptions in self.dropdowns.items():
             self.createDropdown(dropName, dropOptions)
@@ -93,3 +97,27 @@ class Page(tkinter.Frame):
         role_combobox.set(f"Select {dropName}")
         # Cache Combobox (so we can get the inputted value later)
         self.values[dropName] = role_combobox
+
+    def createParagraph(paraTitle, paraContent):
+        # Title
+        tkinter.Label(
+            self,
+            text=f"Student Answer #{i+1}:",
+            bg="#FAD7A0",
+            font=("Arial", 10, "bold")
+        ).pack()
+
+        # Paragraph
+        tkinter.Label(self,
+            text=paraContent,
+            bg="#FAD7A0",
+            wraplength=350,
+            justify="left"
+        )
+
+
+    def anyInputBlank(self):
+        for tkInput in self.values.values():
+            if tkInput.get()=="":
+                return True
+        return False

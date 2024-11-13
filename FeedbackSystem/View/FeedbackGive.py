@@ -20,7 +20,7 @@ class FeedbackGive(Page):
         }
         self.buttons = {
             "submit": lambda:self.process_feedback(),
-            "exit": lambda:controller.destroy(),
+            "logout": lambda:self.goto("Login"),
         }
 
         self.populate()
@@ -54,8 +54,7 @@ class FeedbackGive(Page):
         #     mydb.commit()
 
         #     messagebox.showinfo("Feedback Submitted", "All relevant feedback submitted!")
-        #     root.destroy()
-        #     open_faculty_view()  # Open faculty view after submission
+        #     self.goto("FeedbackGive")
         # else:
         #     messagebox.showerror("Incomplete Fields", "Please fill in all feedback questions and select a rating.")
 

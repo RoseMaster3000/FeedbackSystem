@@ -2,15 +2,26 @@ from FeedbackSystem.Model.Database import querySQL
 
 class User():
     @classmethod
-    def fetch(cls, email):
-        # Query database / fetch user info
-        cursor = GetCursor()
-        mycursor.execute(
-            "SELECT * FROM users WHERE email = %s",
-            (email)
+    def fetchOne(cls, email):
+        info = querySQL(
+            "SELECT * FROM users WHERE email = %s LIMIT 1;",
+            email
         )
-        info = mycursor.fetchone()
         return cls(info)
+
+    @classmethod
+    def create(cls, registrationForm):
+        querySQL(
+            "INSERT INTO users VALUES (%s, %s, %s, %s, %s, %s, %s)",
+            registrationForm["employee id"],
+            registrationForm["first name"],
+            registrationForm["last name"],
+            registrationForm["email address"],
+            registrationForm["phone number"],
+            registrationForm["password"],
+            registrationForm["role"]
+        )
+        return User.fetchOne(registrationForm["email address"])
 
 
     def __init__(self, info):
@@ -34,6 +45,8 @@ class User():
 
         self.password = info[5]
         self.role = info[6]
+
+
 
 
     def update(self, key, value):
