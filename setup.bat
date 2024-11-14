@@ -1,4 +1,4 @@
-python3.8 -m venv virt
+python3.12 -m venv virt
 "virt/Scripts/activate.bat"
 pip install --upgrade pip
 pip install -r requirements.txt
