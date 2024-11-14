@@ -4,10 +4,18 @@ class User():
     @classmethod
     def fetchOne(cls, email):
         info = querySQL(
-            "SELECT * FROM users WHERE email = %s LIMIT 1;",
+            "SELECT * FROM users WHERE EmailAddress = %s LIMIT 1;",
             email
         )
-        return cls(info)
+        if info==None:
+            return None
+        else:
+            return cls(info)
+
+    @classmethod
+    def fetchAll(cls):
+        infos = querySQL("SELECT * FROM users;")
+        return [cls(i) for i in infos]
 
     @classmethod
     def create(cls, registrationForm):
@@ -22,6 +30,9 @@ class User():
             registrationForm["role"]
         )
         return User.fetchOne(registrationForm["email address"])
+
+    def __repr__(self):
+        return f"<User:[{self.email}]>"
 
 
     def __init__(self, info):

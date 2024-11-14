@@ -27,11 +27,11 @@ class Login(Page):
     # Login Button Action
     def process_login(self):
         # get inputted fields
-        email = self.getInput("email")
-        password = self.getInput("password")
+        email = self.getFieldValue("email")
+        password = self.getFieldValue("password")
         
         # [GATE 1] Login attempt with blank fileds
-        if self.anyInputBlank():
+        if self.anyFieldBlank():
             tkinter.messagebox.showerror("Incomplete Fields", "Please enter ID and password.")
             return
 
@@ -50,4 +50,5 @@ class Login(Page):
         
         # SUCESSFUL LOGIN
         tkinter.messagebox.showinfo("Login", f"{user.role} Login Successful")
+        self.controller.current_user = user
         self.goto("Feedback")

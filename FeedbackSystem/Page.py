@@ -20,7 +20,7 @@ class Page(tkinter.Frame):
         # Initialize UI widgets
         self.title = ""
         self.inputs = []      # List [str]           inputName
-        self.values = {}      # Dict <str:TKinput>   inputName : tkinter input object
+        self.fields = {}      # Dict <str:TKinput>   inputName : tkinter input field
         self.paragraphs = {}  # Dict <str:str>       paraTitle : paraContent
         self.dropdowns = {}   # Dict <str:List[str]> dropdownName : dropdown options
         self.buttons = {}     # Dict <str:lambda>    buttonName : action 
@@ -69,13 +69,21 @@ class Page(tkinter.Frame):
         else:
             inputField = tkinter.Entry(self)
         inputField.pack()
-        # Cache Text Input (so we can get the inputted value later)
-        self.values[inputName] = inputField
+        # Cache Input Field (so we can get the inputted value later)
+        self.fields[inputName] = inputField
 
 
-    def getInput(self, inputName):
-        return self.values[inputName].get()
+    # get the current value of an input field
+    def getFieldValue(self, inputName):
+        return self.fields[inputName].get()
 
+    # get the current value of ALL input fields
+    def getFieldValues(self):
+        fieldDict = {}
+        for name, tkField in self.fields.items():
+            fieldValue = tkField.get()
+            fieldDict[name] = fieldValue
+        return fieldDict
 
     def createButton(self, buttonText, buttonAction):
         btn = tkinter.Button(
@@ -95,8 +103,8 @@ class Page(tkinter.Frame):
         role_combobox = ttk.Combobox(self, values=dropOptions)
         role_combobox.pack()
         role_combobox.set(f"Select {dropName}")
-        # Cache Combobox (so we can get the inputted value later)
-        self.values[dropName] = role_combobox
+        # Cache Input Field (so we can get the inputted value later)
+        self.fields[dropName] = role_combobox
 
     def createParagraph(paraTitle, paraContent):
         # Title
@@ -115,9 +123,9 @@ class Page(tkinter.Frame):
             justify="left"
         )
 
-
-    def anyInputBlank(self):
-        for tkInput in self.values.values():
+    # check if any input field is left empty
+    def anyFieldBlank(self):
+        for tkInput in self.fields.values():
             if tkInput.get()=="":
                 return True
         return False

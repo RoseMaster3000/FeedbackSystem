@@ -36,17 +36,17 @@ class Register(Page):
 
     def process_registration(self):
         # [GATE 1] Make Sure Fields are Filled
-        if self.anyInputBlank():
+        if self.anyFieldBlank():
             messagebox.showerror("Incomplete Fields", "Type into all provided fields")
             return
 
         # [GATE 2] Make sure password matches
-        if self.getInput("password") != self.getInput("confirm password"):
+        if self.getFieldValue("password") != self.getFieldValue("confirm password"):
             messagebox.showerror("Passwords don't match", "You have to make sure both passwords are same")
             return
 
         # [GATE 3] Make Sure Database accepted values
-        user = User.create(self.values)
+        user = User.create(self.getFieldValues())
         if user==None:
             messagebox.showerror("Database Error", "Something went wrong with the database")
             return

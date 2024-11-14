@@ -18,7 +18,7 @@ def warning(*args):
 
 def getConnection():
     connection = sqlite3.connect(DBFILE)
-    connection.row_factory = dict_factory
+    #connection.row_factory = dict_factory
     return connection
 
 
@@ -34,6 +34,10 @@ def querySQL(query, *data):
     if len(data)==1 and type(data[0]) in [list,tuple]: data=tuple(data[0])
     if type(data)!=tuple: raise ValueError("querySQL expects arbitrarty args (*args)")
     qry = query.lower().split()
+    
+    # MySQL Compatibiliy
+    query = query.replace("%s", "?")
+
     # connect
     connection = getConnection()
     cursor = connection.cursor()

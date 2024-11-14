@@ -13,7 +13,6 @@ def GetCursor():
 
 def querySQL(query, *data):
     try:
-        # MySQL
         q = query.lower()
         cursor = GetCursor()
         cursor.execute(query, data)
@@ -24,8 +23,8 @@ def querySQL(query, *data):
                 return cursor.fetchall()
         else:
             cursor.commit()
+    # if MySQL is not installed on computer, use SQLite)
     except:
-        # SQLite
         return querySQLite(query, data)
 
 
