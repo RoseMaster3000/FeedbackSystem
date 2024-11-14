@@ -1,6 +1,4 @@
 import mysql.connector
-from FeedbackSystem.Model.DatabaseLite import querySQL as querySQLite
-
 
 cursor = mysql.connector.connect(
     host='localhost',
