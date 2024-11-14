@@ -21,9 +21,6 @@ class Login(Page):
 
         self.populate()
 
-
-
-
     # Login Button Action
     def process_login(self):
         # get inputted fields
@@ -50,5 +47,4 @@ class Login(Page):
         
         # SUCESSFUL LOGIN
         tkinter.messagebox.showinfo("Login", f"{user.role} Login Successful")
-        self.controller.current_user = user
         self.goto("Feedback")
