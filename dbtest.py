@@ -1,22 +1,18 @@
 import mysql.connector
-from pprint import pprint
 
-try:
-    connection = mysql.connector.connect(
-        host='localhost',
-        port=3306,
-        user='root',
-        password='Nuketown_1980',
-        database='facultyfeedbackmanagementsystem'
-    )
-    cursor = connection.cursor()
-    cursor.execute("SHOW TABLES;")
-    data = cursor.fetchall()
-    pprint(data)
-except mysql.connector.Error as err:
-    print(f"Error: {err}")
-finally:
-    if cursor:
-        cursor.close()
-    if connection:
-        connection.close()
+connection = mysql.connector.connect(
+    host='feedbacksystem.ch08my6ge6k3.us-east-2.rds.amazonaws.com',
+    port=3306,
+    user='admin',
+    password='Nuketown_1980',
+    database='facultyfeedbackmanagementsystem'
+)
+cursor = connection.cursor()
+cursor.execute("SHOW TABLES;")
+data = cursor.fetchall()
+print("Tables:", data)
+
+
+# cursor.execute("CREATE DATABASE facultyfeedbackmanagementsystem")
+# cursor.commit()
+

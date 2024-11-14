@@ -3,7 +3,7 @@ USE FacultyFeedbackManagementSystem;
 -- DROP TABLE Feedback;
 -- DROP TABLE registration;
 
-CREATE TABLE users (
+CREATE TABLE USERS (
     ID INT PRIMARY KEY,
     EmailAddress VARCHAR(100) NOT NULL UNIQUE,
     FirstName VARCHAR(50) NOT NULL,
@@ -13,7 +13,7 @@ CREATE TABLE users (
     Role VARCHAR(8) NOT NULL
 );
 
-CREATE TABLE feedback (
+CREATE TABLE FEEDBACK (
     FeedbackID INT PRIMARY KEY,
     ReviewerID INT,
     RevieweeID INT,
