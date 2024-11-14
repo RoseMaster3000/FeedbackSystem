@@ -1,0 +1,1 @@
+"virt/Scripts/activate.bat" & python app.py
