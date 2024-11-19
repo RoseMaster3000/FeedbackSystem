@@ -1,10 +1,10 @@
-USE FacultyFeedbackManagementSystem;
+-- USE FacultyFeedbackManagementSystem;
 -- SHOW TABLES;
 -- DROP TABLE Feedback;
 -- DROP TABLE registration;
 
 CREATE TABLE USERS (
-    ID INT PRIMARY KEY,
+    ID INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     EmailAddress VARCHAR(100) NOT NULL UNIQUE,
     FirstName VARCHAR(50) NOT NULL,
     LastName VARCHAR(50) NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE USERS (
 );
 
 CREATE TABLE FEEDBACK (
-    FeedbackID INT PRIMARY KEY,
+    ID INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     ReviewerID INT,
     RevieweeID INT,
     Clarity TEXT,
@@ -23,6 +23,6 @@ CREATE TABLE FEEDBACK (
     Accessiblity TEXT,
     Practicality TEXT,
     Rating INT,
-    FOREIGN KEY (ReviewerID) REFERENCES users(id),
-    FOREIGN KEY (RevieweeID) REFERENCES users(id)
+    FOREIGN KEY (ReviewerID) REFERENCES users(ID),
+    FOREIGN KEY (RevieweeID) REFERENCES users(ID)
 );

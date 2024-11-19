@@ -10,7 +10,6 @@ class Register(Page):
 
         self.title = "Register"
         self.inputs = [
-            "employee id",
             "first name",
             "last name",
             "email address",

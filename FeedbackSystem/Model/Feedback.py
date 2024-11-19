@@ -2,18 +2,18 @@ from FeedbackSystem.Model.Database import querySQL
 
 class Feedback():
     @classmethod
-    def fetchOne(cls, FeedbackID):
+    def fetchOne(cls, FeedbackID:int):
         info = querySQL(
-            "SELECT * FROM feedback WHERE FeedbackID = %s LIMIT 1;",
+            "SELECT * FROM FEEDBACK WHERE FeedbackID = %s LIMIT 1;",
             (FeedbackID)
         )
         return cls(info)
 
-
+    # get all feedback for a specific Faculty User ID
     @classmethod
     def fetchMany(cls, RevieweeID):
         infos = querySQL(
-            "SELECT * FROM feedback WHERE RevieweeID = %s;",
+            "SELECT * FROM FEEDBACK WHERE RevieweeID = %s;",
             (FeedbackID)
         )
         return [cls(i) for i in infos]
@@ -21,8 +21,24 @@ class Feedback():
 
     @classmethod
     def fetchAll(cls):
-        infos = querySQL("SELECT * FROM feedback;")
+        infos = querySQL("SELECT * FROM FEEDBACK;")
         return [cls(i) for i in infos]
+
+    @classmethod
+    def create(cls, feedbackForm):
+        feedbackID = querySQL(
+            "INSERT INTO FEEDBACK (ReviewerID,RevieweeID,Clarity,Engagement,Curriculum,Accessiblity,Practicality,Rating) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+            feedbackForm["ReviewerID"],
+            feedbackForm["RevieweeID"],
+            feedbackForm["Clarity"],
+            feedbackForm["Engagement"],
+            feedbackForm["Curriculum"],
+            feedbackForm["Accessiblity"],
+            feedbackForm["Practicality"],
+            feedbackForm["Rating"]
+        )
+        if feedbackID==None: return None
+        else: return User.fetchOne(feedbackID)
 
 
     def __dict__(self):

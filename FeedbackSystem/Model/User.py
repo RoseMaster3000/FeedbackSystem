@@ -2,11 +2,20 @@ from FeedbackSystem.Model.Database import querySQL
 
 class User():
     @classmethod
-    def fetchOne(cls, email):
-        info = querySQL(
-            "SELECT * FROM users WHERE EmailAddress = %s LIMIT 1;",
-            email
-        )
+    def fetchOne(cls, identifier):
+        if type(identifier) == str:
+            info = querySQL(
+                "SELECT * FROM USERS WHERE EmailAddress = %s LIMIT 1;",
+                identifier
+            )
+        elif type(identifier) == int:
+            info = querySQL(
+                "SELECT * FROM USERS WHERE ID = %s LIMIT 1;",
+                identifier
+            )
+        else:
+            raise Exception(f"Can not fetch a user by {kwargs}")
+
         if info==None:
             return None
         else:
@@ -14,52 +23,56 @@ class User():
 
     @classmethod
     def fetchAll(cls):
-        infos = querySQL("SELECT * FROM users;")
-        return [cls(i) for i in infos]
+        data = querySQL("SELECT * FROM USERS;")
+        return [cls(d) for d in data]
 
     @classmethod
     def create(cls, registrationForm):
-        querySQL(
-            "INSERT INTO users VALUES (%s, %s, %s, %s, %s, %s, %s)",
-            registrationForm["employee id"],
+        userID = querySQL(
+            "INSERT INTO USERS (EmailAddress,FirstName,LastName,PhoneNumber,Password,Role) VALUES (%s, %s, %s, %s, %s, %s)",
+            registrationForm["email address"],
             registrationForm["first name"],
             registrationForm["last name"],
-            registrationForm["email address"],
             registrationForm["phone number"],
             registrationForm["password"],
             registrationForm["role"]
         )
-        return User.fetchOne(registrationForm["email address"])
+
+        print("USER ID:", userID)
+
+        if userID==None:
+            return None
+        else:
+            return User.fetchOne(userID)
 
     def __repr__(self):
-        return f"<User:[{self.email}]>"
+        return f"<User#{self.id}:[{self.first}_{self.last}]>"
 
+    def print(self):
+        print(f"{'employee id':>15} │ {self.id}")
+        print(f"{'email address':>15} │ {self.EmailAddress}")
+        print(f"{'first name':>15} │ {self.FirstName}")
+        print(f"{'last name':>15} │ {self.LastName}")
+        print(f"{'phone number':>15} │ {self.PhoneNumber}")
+        print(f"{'password':>15} │ {self.Password}")
+        print(f"{'role':>15} │ {self.Role}")
 
     def __init__(self, info):
-        self.id = info[0]
-
-        self.emailaddress = info[1]
-        self.email_address = info[1]
-        self.email = info[1]
-
-        self.firstname = info[2]
-        self.first_name = info[2]
-        self.first = info[2]
-
-        self.last = info[3]
-        self.lastname = info[3]
-        self.last_name = info[3]
-
-        self.phone = info[4]
-        self.phonenumber = info[4]
-        self.phone_number = info[4]
-
-        self.password = info[5]
-        self.role = info[6]
-
-
+        self.ID = info[0]
+        self.EmailAddress = info[1]
+        self.FirstName = info[2]
+        self.LastName = info[3]
+        self.PhoneNumber = info[4]
+        self.Password = info[5]
+        self.Role = info[6]
 
 
     def update(self, key, value):
-        # setattr(self, key, value)
-        pass        
+        # update object
+        setattr(self, key, value)
+        # update SQL
+        userID = querySQL(
+            f"UPDATE USERS SET {key} = %s WHERE ID = %s",
+            value,
+            self.ID
+        )
