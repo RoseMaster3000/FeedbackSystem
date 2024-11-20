@@ -6,28 +6,20 @@ from FeedbackSystem.Model.User import User
 class FeedbackRead(Page):
     def __init__(self, parent, controller):
         super().__init__(parent, controller)
-        current_id = self.controller.current_user.id
-
         self.title = "View Faculty Feedback"
-
-        # Load in paragrpahs based on SQL reviews
-        # self.paragraphs DICT<TitleStr:ParagraphStr>
-        for review in Feedback.fetchMany(current_id):
-            paragraph = str(review)
-            self.paragraphs[review.reveiwer.name] = paragraphs
-
         self.buttons = {
             "exit": lambda:controller.destroy(),
             "logout": lambda:self.goto("Login"),
         }
         self.populate()
+ 
 
-
-    # submit feedback to SQL
-    def process_feedback(self):
-        return
-
-
+    # reinit page (now that we know who is logged in)
+    def refresh(self):
+        currentID = self.controller.current_user.ID
+        for f in Feedback.fetchMany(currentID):
+            self.paragraphs[f"Reveiw #{f.FeedbackID}"] = str(f)
+        self.populate()
 
 
 

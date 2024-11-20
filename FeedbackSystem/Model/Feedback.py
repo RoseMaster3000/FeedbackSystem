@@ -1,4 +1,5 @@
 from FeedbackSystem.Model.Database import querySQL
+from FeedbackSystem.Model.User import User
 
 class Feedback():
     @classmethod
@@ -14,7 +15,7 @@ class Feedback():
     def fetchMany(cls, RevieweeID):
         infos = querySQL(
             "SELECT * FROM FEEDBACK WHERE RevieweeID = %s;",
-            (FeedbackID)
+            (RevieweeID)
         )
         return [cls(i) for i in infos]
 
@@ -53,13 +54,17 @@ class Feedback():
 
     def __str__(self):
         return f"""
-            ⦁ Clarity: {self.Clarity}
-            ⦁ Engagement: {self.Engagement}
-            ⦁ Curriculum: {self.Curriculum}
-            ⦁ Accessiblity: {self.Accessiblity}
-            ⦁ Practicality: {self.Practicality}
-            ⦁ Rating: {self.Rating} / 5
+(by user#{self.Reviewer.ID}, {self.Reviewer.FullName})
+⦁ Clarity: {self.Clarity}
+⦁ Engagement: {self.Engagement}
+⦁ Curriculum: {self.Curriculum}
+⦁ Accessiblity: {self.Accessiblity}
+⦁ Practicality: {self.Practicality}
+⦁ Rating: {self.Rating} / 5
         """
+
+    def print(self):
+        print(str(self))
 
     def __init__(self, info):
         self.FeedbackID = info[0]
@@ -75,7 +80,7 @@ class Feedback():
         self.Curriculum = info[5]
         self.Accessiblity = info[6]
         self.Practicality = info[7]
-        self.Rating = info[7]
+        self.Rating = info[8]
 
 
 

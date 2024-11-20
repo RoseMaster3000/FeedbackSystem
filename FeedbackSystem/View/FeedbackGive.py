@@ -7,6 +7,9 @@ class FeedbackGive(Page):
     def __init__(self, parent, controller):
         super().__init__(parent, controller)
 
+        facultyUsers = User.fetchAllFaculty()
+        self.facultyEmails = {user.EmailAddress:user.ID for user in facultyUsers}
+
         self.title = "Student Feedback"
         self.inputs = [
             "Was the professor clear and easy to understand?",
@@ -16,8 +19,10 @@ class FeedbackGive(Page):
             "Did the professor provide real-world\nexamples to explain the concepts?",
         ]
         self.dropdowns = {
-            "Rate Faculty (1-5)": [1,2,3,4,5]
+            "Rate Faculty (1-5)": [1,2,3,4,5],
+            "Faculty Member": list(self.facultyEmails.keys())
         }
+
         self.buttons = {
             "submit": lambda:self.process_feedback(),
             "logout": lambda:self.goto("Login"),
@@ -28,35 +33,32 @@ class FeedbackGive(Page):
 
     # submit feedback to SQL
     def process_feedback(self):
-        return
+        # [CHECK 1] Feedback with blank fileds
+        if self.anyFieldBlank():
+            tkinter.messagebox.showerror("Incomplete Fields", "Please fill in all feedback questions and select a rating.")
+            return
 
-        # feedback_q1 = self.getInput("Was the professor clear and easy to understand?")
-        # feedback_q2 = self.getInput("Did the professor encourage participation\nand questions during the lecture?")
-        # feedback_q3 = self.getInput("Were the course materials well-prepared\nand helpful?")
-        # feedback_q4 = self.getInput("Was the professor available and approachable\nfor help outside of class?")
-        # feedback_q5 = self.getInput("Did the professor provide real-world\nexamples to explain the concepts?")
-        # rating = self.getInput("Rate Faculty (1-5)")
+        form = {}
+        RevieweeEmail = self.getFieldValue("Faculty Member")
+        form["RevieweeID"] = self.facultyEmails[RevieweeEmail]
+        form["ReviewerID"] = self.controller.current_user.ID
+        form["Clarity"] = self.getFieldValue("Was the professor clear and easy to understand?")
+        form["Engagement"] = self.getFieldValue("Did the professor encourage participation\nand questions during the lecture?")
+        form["Curriculum"] = self.getFieldValue("Were the course materials well-prepared\nand helpful?")
+        form["Accessiblity"] = self.getFieldValue("Was the professor available and approachable\nfor help outside of class?")
+        form["Practicality"] = self.getFieldValue("Did the professor provide real-world\nexamples to explain the concepts?")
+        form["Rating"] = self.getFieldValue("Rate Faculty (1-5)")
+        feedback = Feedback.create(form)
 
+        # [CHECK 2] Feedback inserted into database
+        if feedback == None:
+            tkinter.messagebox.showerror("Database Error", "Something when wrong when inserting data.")
+            return
 
-        # if feedback_q1 and feedback_q2 and feedback_q3 and feedback_q4 and feedback_q5 and rating:
-        #     combined_feedback = (
-        #         f"1. {feedback_q1}\n"
-        #         f"2. {feedback_q2}\n"
-        #         f"3. {feedback_q3}\n"
-        #         f"4. {feedback_q4}\n"
-        #         f"5. {feedback_q5}\n"
-        #         f"Rating: {rating}/5"
-        #     )
-        #     mycursor.execute(
-        #         "INSERT INTO feedback (ReveiwerID, ReveiweeID, Clarity, Engagement, Curriculum, Accessiblity, Practical, Rating) VALUES (%s, %s, %s, %s, %s, %s, %s)",
-        #         (USER_ID, feedback_q1, feedback_q2, feedback_q3, feedback_q4, feedback_q5, rating)
-        #     )
-        #     mydb.commit()
+        # Feeback successful
+        tkinter.messagebox.showinfo("Feedback Submitted", "All relevant feedback submitted!")
+        self.goto("FeedbackGive")
 
-        #     messagebox.showinfo("Feedback Submitted", "All relevant feedback submitted!")
-        #     self.goto("FeedbackGive")
-        # else:
-        #     messagebox.showerror("Incomplete Fields", "Please fill in all feedback questions and select a rating.")
 
 
 

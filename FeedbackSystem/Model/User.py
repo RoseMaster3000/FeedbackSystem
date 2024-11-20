@@ -27,6 +27,17 @@ class User():
         return [cls(d) for d in data]
 
     @classmethod
+    def fetchAllStudent(cls):
+        data = querySQL("SELECT * FROM USERS WHERE Role='Student';")
+        return [cls(d) for d in data]
+
+    @classmethod
+    def fetchAllFaculty(cls):
+        data = querySQL("SELECT * FROM USERS WHERE Role='Faculty';")
+        return [cls(d) for d in data]
+
+
+    @classmethod
     def create(cls, registrationForm):
         userID = querySQL(
             "INSERT INTO USERS (EmailAddress,FirstName,LastName,PhoneNumber,Password,Role) VALUES (%s, %s, %s, %s, %s, %s)",
@@ -46,10 +57,10 @@ class User():
             return User.fetchOne(userID)
 
     def __repr__(self):
-        return f"<User#{self.id}:[{self.first}_{self.last}]>"
+        return f"<User#{self.ID}:[{self.FirstName}_{self.LastName}]>"
 
     def print(self):
-        print(f"{'employee id':>15} │ {self.id}")
+        print(f"{'user id':>15} │ {self.ID}")
         print(f"{'email address':>15} │ {self.EmailAddress}")
         print(f"{'first name':>15} │ {self.FirstName}")
         print(f"{'last name':>15} │ {self.LastName}")
@@ -62,6 +73,7 @@ class User():
         self.EmailAddress = info[1]
         self.FirstName = info[2]
         self.LastName = info[3]
+        self.FullName = f"{self.FirstName} {self.LastName}"
         self.PhoneNumber = info[4]
         self.Password = info[5]
         self.Role = info[6]

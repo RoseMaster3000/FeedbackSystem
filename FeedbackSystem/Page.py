@@ -35,8 +35,13 @@ class Page(tkinter.Frame):
     def goto(self, page):
         self.controller.goto(page)
 
+    # secondary init method that is called moment before you goto this page
+    def refresh(self):
+        return
 
     def populate(self):
+        # Delete any old widgets on screen
+        self.clear()
         # Populate Title
         self.createTitle(self.title)
         # Populate Text Inputs
@@ -106,11 +111,11 @@ class Page(tkinter.Frame):
         # Cache Input Field (so we can get the inputted value later)
         self.fields[dropName] = role_combobox
 
-    def createParagraph(paraTitle, paraContent):
+    def createParagraph(self, paraTitle, paraContent):
         # Title
         tkinter.Label(
             self,
-            text=f"Student Answer #{i+1}:",
+            text=paraTitle,
             bg="#FAD7A0",
             font=("Arial", 10, "bold")
         ).pack()

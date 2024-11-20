@@ -31,9 +31,15 @@ if tables == []:
 
 # ------ SELECT ALL USERS
 # everyone = User.fetchAll()
-# print("Everyone:", everyone)
-# everyone[0].print()
+# for e in everyone:
+#     e.print()
+#     print()
 
+
+feeds = Feedback.fetchAll()
+for f in feeds:
+    f.print()
+    print()
 
 # ------ SELECT by EMAIL
 # john = User.fetchOne("john@mail.com")
@@ -53,11 +59,11 @@ if tables == []:
 
 
 # ------ UPDATE a USER
-one = User.fetchOne("john@mail.com")
-print("before:", one.EmailAddress)
-one.update("EmailAddress", "johnathan@gmail.com")
-print("after:", one.EmailAddress)
-again = User.fetchOne(1)
-print("sql:", again.EmailAddress)
+# one = User.fetchOne(1)
+# print("before:", one.EmailAddress)
+# one.update("EmailAddress", "john@mail.com")
+# print("after:", one.EmailAddress)
+# again = User.fetchOne(1)
+# print("sql:", again.EmailAddress)
 
 

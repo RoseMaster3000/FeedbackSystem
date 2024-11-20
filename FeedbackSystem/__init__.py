@@ -6,7 +6,7 @@ from FeedbackSystem.View.Login import Login
 from FeedbackSystem.View.Register import Register
 from FeedbackSystem.View.ResetPassword import ResetPassword
 from FeedbackSystem.View.FeedbackGive import FeedbackGive
-
+from FeedbackSystem.View.FeedbackRead import FeedbackRead
 
 
 class App(tkinter.Tk):
@@ -30,7 +30,7 @@ class App(tkinter.Tk):
 
         # Initialize Pages
         self.pages = {}
-        for page in (Login, Register, ResetPassword, FeedbackGive):
+        for page in (Login, Register, ResetPassword, FeedbackGive, FeedbackRead):
             frame = page(container, self)
             pageName = str(page.__name__)
             self.pages[pageName] = frame
@@ -44,10 +44,11 @@ class App(tkinter.Tk):
     def goto(self, page):
         if page=="Feedback" and self.current_user == None:
             page = "Login"
-        elif page=="Feedback" and self.current_user.role == "Student":
+        elif page=="Feedback" and self.current_user.Role == "Student":
             page += "Give"
-        elif page=="Feedback" and self.current_user.role == "Faculty":
+        elif page=="Feedback" and self.current_user.Role == "Faculty":
             page += "Read"
 
         frame = self.pages[page]
+        frame.refresh()
         frame.tkraise()
