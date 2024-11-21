@@ -16,9 +16,8 @@ class Login(Page):
             "login": lambda:self.process_login(),
             "make account": lambda:self.goto("Register"),
             "forgot password": lambda:self.goto("ResetPassword"),
-            "exit": lambda:controller.destroy(),
+            "exit": lambda:controller.destroy()
         }
-
         self.populate()
 
     # Login Button Action

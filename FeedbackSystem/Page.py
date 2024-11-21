@@ -14,9 +14,6 @@ class Page(tkinter.Frame):
         self.bg_color = "#AED6F1"
         self.button_color = "#D5F5E3"
         self.button_width = 120
-        # background image
-        self.bg_label = tkinter.Label(self, image=controller.bg_image)
-        self.bg_label.place(x=0, y=0, relwidth=1, relheight=1)
         # Initialize UI widgets
         self.title = ""
         self.inputs = []      # List [str]           inputName
@@ -27,10 +24,13 @@ class Page(tkinter.Frame):
 
 
     def clear(self):
+        # delete all up widgets
         for child in self.winfo_children():
-            if isinstance(child, tkinter.Canvas):
-                child.destroy()
-
+            child.destroy()
+        # put background image
+        self.bg_label = tkinter.Label(self, image=self.controller.bg_image)
+        self.bg_label.place(x=0, y=0, relwidth=1, relheight=1)
+ 
 
     def goto(self, page):
         self.controller.goto(page)
@@ -40,16 +40,18 @@ class Page(tkinter.Frame):
         return
 
     def populate(self):
-        # Delete any old widgets on screen
+        # Clear old view
         self.clear()
         # Populate Title
         self.createTitle(self.title)
         # Populate Text Inputs
         for inp in self.inputs:
             self.createInput(inp)
-        # Populate Paragraphs
-        for paraTitle, paraContent in self.paragraphs.items():
-            self.createParagraph(paraTitle, paraContent)
+        # Populate Paragraphs (if they are any)
+        if self.paragraphs != {}:
+            self.initParagraph()
+            for paraTitle, paraContent in self.paragraphs.items():
+                self.createParagraph(paraTitle, paraContent)
         # Populate Dropdowns
         for dropName, dropOptions in self.dropdowns.items():
             self.createDropdown(dropName, dropOptions)
@@ -111,22 +113,64 @@ class Page(tkinter.Frame):
         # Cache Input Field (so we can get the inputted value later)
         self.fields[dropName] = role_combobox
 
+
+    def initParagraph(self):
+        # Create Paragraph Frame
+        paraFrame = tkinter.Frame(
+            self,
+            width=300,
+            height=300
+        )
+        paraFrame.pack(
+            expand=True,
+            fill=tkinter.BOTH
+        )
+
+        # Paragraph Canvas
+        self.paraCanvas = tkinter.Canvas(
+            paraFrame,
+            bg="#FFFFFF",
+            width=300,
+            height=300,
+            scrollregion=(0,0,300,1000)
+            )
+
+        # Create Scroller
+        scroller = tkinter.Scrollbar(
+            paraFrame,
+            orient=tkinter.VERTICAL
+        )
+        scroller.pack(
+            side=tkinter.RIGHT,
+            fill=tkinter.Y
+        )
+        scroller.config(command=self.paraCanvas.yview)
+
+        # Paragraph Canvas
+        self.paraCanvas.config(width=300,height=300)
+        self.paraCanvas.pack(
+            side=tkinter.LEFT,
+            expand=True,
+            fill=tkinter.BOTH
+        )
+
     def createParagraph(self, paraTitle, paraContent):
         # Title
         tkinter.Label(
-            self,
+            self.paraCanvas,
             text=paraTitle,
             bg="#FAD7A0",
             font=("Arial", 10, "bold")
         ).pack()
 
         # Paragraph
-        tkinter.Label(self,
+        tkinter.Label(
+            self.paraCanvas,
             text=paraContent,
             bg="#FAD7A0",
             wraplength=350,
             justify="left"
-        )
+        ).pack()
 
     # check if any input field is left empty
     def anyFieldBlank(self):
