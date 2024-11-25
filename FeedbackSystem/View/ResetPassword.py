@@ -1,5 +1,7 @@
 import tkinter
+from tkinter import messagebox
 from FeedbackSystem.Page import Page
+from FeedbackSystem.Model.User import User
 
 class ResetPassword(Page):
     def __init__(self, parent, controller):
@@ -7,8 +9,7 @@ class ResetPassword(Page):
         self.title = "Reset Password"
         self.inputs = [
             "Email Address",
-            "First Name",
-            "Last Name",
+            "Phone Number",
             "New Password",
             "Confirm New Password"
         ]
@@ -19,59 +20,33 @@ class ResetPassword(Page):
         self.populate()
 
 
-    def process_reset():
-        pass
-        # email = email_txt.get()
-        # phone = phone_txt.get()
-        # password = password_txt.get()
-        # if password == confirm:
-        #     if id and first_name and last_name and email and phone and reg_code and password and confirm:
-        #         import mysql.connector
-        #         mydb = mysql.connector.connect(
-        #             host='localhost',
-        #             port=3306,
-        #             user='root',
-        #             password='123456',
-        #             database='Faculty Feedback Management System'
-        #         )
-        #         mycursor = mydb.cursor()
+    def process_reset(self):
+        if self.anyFieldBlank():
+            messagebox.showerror("Incomplete Fields", "Type into all provided fields")
+            return
 
-        #         # Find the User
-        #         mycursor.execute(
-        #             "SELECT * FROM registration WHERE EmailAddress == %s AND PhoneNumber == %s)",
-        #             (email, phone)
-        #         )
-        #         mycursor.execute(command)
-        #         user = mycursor.fetchone()
+        email = self.getFieldValue("Email Address")
+        phone = self.getFieldValue("Phone Number")
+        password = self.getFieldValue("New Password")
+        confirm = self.getFieldValue("Confirm New Password")
 
-        #         # User not found
-        #         if not user:
-        #             messagebox.showerror("User Not Found", "Could not find user with provided email and phone number")
-        #             return
+        if password != confirm:
+            messagebox.showerror("Passwords don't match", "You have to make sure both field are same")
+            return
 
-        #         # update user password
-        #         mycursor.execute(
-        #             "UPDATE registration SET Password = %s WHERE email = %s",
-        #             (password, email)
-        #         )
-        #         mycursor.execute(command)
-        #         mydb.commit()
+        user = User.fetchOne(email)
 
-        #         # Insert into timesheets
-        #         command = f"INSERT INTO timesheets(Employee_ID) VALUES ('{id}')"
-        #         mycursor.execute(command)
-        #         mydb.commit()
+        if user == None:
+            messagebox.showerror("No User Found", "That email is not a user... redirecting to Registration Page...")
+            self.goto("Register")
+            return
 
-        #         messagebox.showinfo("Registration", "Registered Successfully")
-        #         root.destroy()
-        #         import HRMS2_login
+        if user.PhoneNumber != phone:
+            messagebox.showerror("Phone Number Incorrect", "That email does not use that phone number")
+            return
 
-        #     else:
-        #         messagebox.showerror("Incomplete Fields", "Type into all provided fields")
-        # else:
-        #     messagebox.showerror("Passwords don't match", "You have to make sure both field are same")
-
-
-
-
+        user.update("Password", password)
+        messagebox.showerror("Password Reset!", "Successfully reset password!")
+        self.goto("Login")
+        return
 

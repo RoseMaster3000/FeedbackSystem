@@ -8,8 +8,10 @@ class FeedbackRead(Page):
         super().__init__(parent, controller)
         self.title = "View Faculty Feedback"
         self.buttons = {
-            "exit": lambda:controller.destroy(),
-            "logout": lambda:self.goto("Login"),
+            "Logout": lambda: self.goto("Login"),
+        }
+        self.paragraphs = {
+            "No Reveiws": "No reveiws have been written about you."
         }
         self.populate()
  
@@ -17,9 +19,22 @@ class FeedbackRead(Page):
     # reinit page (now that we know who is logged in)
     def refresh(self):
         currentID = self.controller.current_user.ID
-        for f in Feedback.fetchMany(currentID):
-            self.paragraphs[f"Reveiw #{f.FeedbackID}"] = str(f)
+        self.reviews = Feedback.fetchMany(currentID)
+
+        if len(self.reviews) > 0:
+            self.displayReview(0)
+
+
+    def displayReview(self, reveiwNumber):
+        if reveiwNumber >= len(self.reviews):
+            reveiwNumber = 0
+
+        self.paragraphs.clear()
+        self.paragraphs[f"Reveiw #{reveiwNumber+1}"] = str(self.reviews[reveiwNumber])
+        self.buttons = {
+            "Next": lambda: self.displayReview(reveiwNumber+1),
+            "Previous": lambda: self.displayReview(reveiwNumber-1),
+            "Logout": lambda: self.goto("Login"),
+        }
         self.populate()
-
-
 

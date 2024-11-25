@@ -5,7 +5,7 @@ import os
 # Shared Code for Every Page
 class Page(tkinter.Frame):
     def __init__(self, parent, controller):
-        super().__init__(parent)
+        super().__init__(parent, width=400, height=600)
 
         self.controller = controller
         # UI constants
@@ -25,16 +25,8 @@ class Page(tkinter.Frame):
         for child in self.winfo_children():
             child.destroy()
 
-        # Create a scrollable canvas
-        self.canvas = tkinter.Canvas(self, scrollregion=(0, 0, 1, 1), highlightthickness=0)
-        self.canvas.pack(side=tkinter.LEFT, fill=tkinter.BOTH, expand=True)
-
-        # Create a sub-frame to hold the content
-        self.frame = tkinter.Frame(self.canvas)
-        self.window_id = self.canvas.create_window(0, 0, anchor="nw", window=self.frame)
-
         # Put background image (optional)
-        self.bgLabel = tkinter.Label(self.frame, image=self.controller.bg_image)
+        self.bgLabel = tkinter.Label(self, image=self.controller.bg_image)
         self.bgLabel.place(x=0, y=0, relwidth=1, relheight=1)
 
         
@@ -64,21 +56,22 @@ class Page(tkinter.Frame):
         for btnText, btnAction in self.buttons.items():
             self.createButton(btnText, btnAction)
 
+
     def createTitle(self, text):
         tkinter.Label(
-            self.frame,
+            self,
             text=text,
             font=("Georgia", 18)
         ).pack()
 
 
     def createInput(self, inputName):
-        iLabel = tkinter.Label( self.frame, text=inputName.title())
+        iLabel = tkinter.Label(self, text=inputName.title())
         iLabel.pack()
         if "password" in inputName.lower():
-            inputField = tkinter.Entry(self.frame, show="*")
+            inputField = tkinter.Entry(self, show="*")
         else:
-            inputField = tkinter.Entry(self.frame)
+            inputField = tkinter.Entry(self)
         inputField.pack()
         # Cache Input Field (so we can get the inputted value later)
         self.fields[inputName] = inputField
@@ -98,7 +91,7 @@ class Page(tkinter.Frame):
 
     def createButton(self, buttonText, buttonAction):
         btn = tkinter.Button(
-            self.frame,
+            self,
             text=buttonText.title(),
             bg=self.button_color,
             command=buttonAction
@@ -108,10 +101,10 @@ class Page(tkinter.Frame):
 
     def createDropdown(self, dropName, dropOptions):
         # Role Dropdown Menu
-        role_label = tkinter.Label(self.frame, text=dropName)
+        role_label = tkinter.Label(self, text=dropName)
         role_label.pack()
         # Creating a Combobox for the dropdown
-        role_combobox = ttk.Combobox(self.frame, values=dropOptions)
+        role_combobox = ttk.Combobox(self, values=dropOptions)
         role_combobox.pack()
         role_combobox.set(f"Select {dropName}")
         # Cache Input Field (so we can get the inputted value later)
@@ -121,7 +114,7 @@ class Page(tkinter.Frame):
     def createParagraph(self, paraTitle, paraContent):
         # Title
         tkinter.Label(
-            self.frame,
+            self,
             text=paraTitle,
             bg="#FAD7A0",
             font=("Arial", 10, "bold")
@@ -129,7 +122,7 @@ class Page(tkinter.Frame):
 
         # Paragraph
         tkinter.Label(
-            self.frame,
+            self,
             text=paraContent,
             bg="#FAD7A0",
             wraplength=350,

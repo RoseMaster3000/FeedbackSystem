@@ -30,16 +30,19 @@ if tables == []:
 
 
 # ------ SELECT ALL USERS
-# everyone = User.fetchAll()
-# for e in everyone:
-#     e.print()
-#     print()
-
-
-feeds = Feedback.fetchAll()
-for f in feeds:
-    f.print()
+everyone = User.fetchAll()
+for e in everyone:
+    e.print()
     print()
+
+
+# feeds = Feedback.fetchAll()
+# for f in feeds:
+    # f.print()
+    # print()
+
+
+
 
 # ------ SELECT by EMAIL
 # john = User.fetchOne("john@mail.com")
