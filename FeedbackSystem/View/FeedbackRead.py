@@ -28,6 +28,8 @@ class FeedbackRead(Page):
     def displayReview(self, reveiwNumber):
         if reveiwNumber >= len(self.reviews):
             reveiwNumber = 0
+        if reveiwNumber < 0:
+            reveiwNumber = len(self.reviews)-1
 
         self.paragraphs.clear()
         self.paragraphs[f"Reveiw #{reveiwNumber+1}"] = str(self.reviews[reveiwNumber])
