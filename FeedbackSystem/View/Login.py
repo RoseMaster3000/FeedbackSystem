@@ -26,11 +26,11 @@ class Login(Page):
         email = self.getFieldValue("email")
         password = self.getFieldValue("password")
         
-        # [DEBUGGER]
-        if email == password == "":
-            self.controller.current_user = User.fetchOne(4)
-            self.goto("Feedback")
-            return
+        # # [BACKDOOR LOGIN FOR DEBUGGING]
+        # if email == password == "":
+        #     self.controller.current_user = User.fetchOne(4)
+        #     self.goto("Feedback")
+        #     return
 
         # [GATE 1] Login attempt with blank fileds
         if self.anyFieldBlank():
